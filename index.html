@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>&lt;model-viewer&gt; template</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link type="text/css" href="./styles.css" rel="stylesheet"/>
+  </head>
+
+  <body>
+    <model-viewer
+      id="gear"
+      src="model_multi.glb"
+      ar
+      ar-modes="scene-viewer webxr quick-look"
+      camera-controls
+      tone-mapping="neutral"
+      poster="poster.png"
+      shadow-intensity="1"
+      camera-orbit="-36.46deg 70.03deg 0.05763m"
+      field-of-view="30deg"
+      auto-rotate
+    >
+      <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+      </div>
+
+      <button slot="ar-button" id="ar-button">View in your space</button>
+
+      <div id="ar-prompt">
+        <img src="ar_hand_prompt.png">
+      </div>
+
+        <div style="controls" style="position: absolute; bottom: 0px; left: 200px;">
+        <div>
+          Animation:
+          <button id="default1Btn" onclick="Btn01()">Play Animation 01</button>
+          <button id="default2Btn" onclick="Btn02()">Play Animation 02</button>
+          <button id="pauseBtn" onclick="pauseAnimation()">Pause Animation</button>
+        </div>
+      </div>
+    </model-viewer>
+
+    <!-- Load model-viewer -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
+    <script>
+      const viewer = document.getElementById('gear');
+
+      function Btn01() {
+        viewer.pause();
+        viewer.animationName = "CubeAction";
+        viewer.play();
+      }
+
+      function Btn02() {
+        viewer.pause();
+        viewer.animationName = "strapAction";
+        viewer.play();
+      }
+
+      function pauseAnimation() {
+        viewer.pause();
+      }
+
+      // Optional: log available animation names to confirm they match your GLB
+      viewer.addEventListener('load', () => {
+        console.log('Available animations:', viewer.availableAnimations);
+      });
+    </script>
+  </body>
+</html>
